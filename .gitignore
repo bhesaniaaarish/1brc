@@ -1,0 +1,6 @@
+build/
+*.class
+data/*.txt
+!data/stations.txt
+!data/stations_short.txt
+measurements.txt
