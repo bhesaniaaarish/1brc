@@ -3,8 +3,8 @@
 #
 #   ./bench8.sh <rows> [seed] [runs]
 #
-# Builds the solver, generates a fresh dataset, checks the output against the reference
-# byte for byte, then times <runs> warm runs and reports median / min.  Prints PASS when
+# Builds the solver, generates a fresh dataset, checks the output content against the reference
+# (reference trailing newline removed before cmp), then times <runs> warm runs and reports median / min.  Prints PASS when
 # the median is under the official winning time of 1.535 s, otherwise the gap.
 set -euo pipefail
 
@@ -34,7 +34,7 @@ $JAVA $JVM_FLAGS -cp build CalculateAverage data/measurements.txt > out/actual.t
 if ! cmp -s <(head -c -1 out/expected.txt) out/actual.txt; then
   echo "CORRECTNESS FAIL - not timing"; exit 1
 fi
-echo "output matches the reference exactly"
+echo "output content matches the reference exactly, apart from its trailing newline"
 
 echo "== timing ($RUNS runs, warm page cache)"
 times=()
